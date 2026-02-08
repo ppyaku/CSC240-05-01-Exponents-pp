@@ -8,8 +8,8 @@ using System.Text;
 using System.Windows.Forms;
 
 /**************************************
- * Name:
- * Date:
+ * Name: prakash pyakurel
+ * Date: 2/8/26
  * Description: A program using user-created method
  *              for the math function Square and Cube
  * Assistance:
@@ -26,40 +26,48 @@ namespace Exponents
 
         private void xGoButton_Click(object sender, EventArgs e)
         {
-            // STORAGE
+            
+            int number;
+            
 
-            // INPUT
+            if (int.TryParse(xInputTextBox.Text, out number))
+            {
+                int squared = Square(number);
+                int cubed = Cube(number);
 
-            // PROCESS
-            /* calculate the square of the number and add it to the output - 
-             * do this with a method call that allows you to pass the number
-             * and then receive the answer */
-
-            /* calculate the cube of the number and add it to the output - 
-             * do this by creating a methd as in the squaring example above */
-
-            // OUTPUT
-            // set the output to visible
-
-            // turn the Go button off
+                xOutputLabel.Text = "Squared: " + squared + "    Cubed: " + cubed;
+            }
+            else
+            {
+                xOutputLabel.Text = "Please enter a valid integer.";
+            }
         }
 
         public int Square(int num)
         {
-            // we will create this code in class
+            return num * num;
         }
 
         public int Cube(int num)
         {
-            // we will create this code in class
+            return num * num * num;
         }
 
         private void xResetButton_Click(object sender, EventArgs e)
         {
-            // the input and output text should be emptied
-            // turn the output to invisible
-            // turn the Go button back on
+            xInputTextBox.Text = "";
+            xOutputLabel.Text = "";
+            xInputTextBox.Focus();
         }
 
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void xOutputLabel_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
